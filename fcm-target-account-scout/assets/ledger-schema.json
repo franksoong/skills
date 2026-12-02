@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SME目标客户雷达线索",
+  "type": "object",
+  "required": ["entity_id", "company_name_cn", "city", "status"],
+  "properties": {
+    "entity_id": {"type": "string", "description": "统一社会信用代码、官网域名或规范化名称"},
+    "company_name_cn": {"type": "string"},
+    "company_name_en": {"type": ["string", "null"]},
+    "credit_code": {"type": ["string", "null"]},
+    "website": {"type": ["string", "null"], "format": "uri"},
+    "domain": {"type": ["string", "null"]},
+    "city": {"type": "string"},
+    "district": {"type": ["string", "null"]},
+    "address": {"type": ["string", "null"]},
+    "entity_type": {"type": ["string", "null"]},
+    "industry_l1": {"type": ["string", "null"]},
+    "industry_l2": {"type": ["string", "null"]},
+    "employees_est": {"type": ["integer", "null"], "minimum": 0},
+    "employees_source": {"type": ["string", "null"]},
+    "revenue_est": {"type": ["number", "null"], "minimum": 0},
+    "travel_spend_min_cny": {"type": ["number", "null"], "minimum": 0},
+    "travel_spend_max_cny": {"type": ["number", "null"], "minimum": 0},
+    "travel_spend_method": {"type": ["string", "null"], "enum": ["A", "B", "C", null]},
+    "travel_spend_confidence": {"type": ["string", "null"], "enum": ["high", "medium", "low", null]},
+    "overseas_markets": {"type": ["string", "null"]},
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "string"},
+          "evidence_url": {"type": "string"},
+          "event_date": {"type": ["string", "null"]},
+          "source_id": {"type": ["string", "null"]}
+        },
+        "required": ["type", "evidence_url"],
+        "additionalProperties": false
+      }
+    },
+    "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "score_detail": {"type": ["string", "null"]},
+    "confidence": {"type": ["string", "null"], "enum": ["high", "medium", "low", null]},
+    "contact_name": {"type": ["string", "null"]},
+    "contact_title": {"type": ["string", "null"]},
+    "contact_channel": {"type": ["string", "null"]},
+    "chamber_memberships": {"type": ["string", "null"]},
+    "source_first": {"type": ["string", "null"]},
+    "source_latest": {"type": ["string", "null"]},
+    "first_seen": {"type": ["string", "null"], "format": "date"},
+    "last_seen": {"type": ["string", "null"], "format": "date"},
+    "last_changed": {"type": ["string", "null"], "format": "date"},
+    "status": {"type": "string", "enum": ["new", "qualified", "pushed", "contacted", "meeting", "won", "lost", "archived", "observe", "review"]},
+    "feedback_tag": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

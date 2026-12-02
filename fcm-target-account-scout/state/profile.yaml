@@ -1,0 +1,77 @@
+# 默认画像；本文件是起始配置，不代表已接入自动定时或推送服务。
+profile_version: 2                     # v2 = 2026-11-18 用户确认三项调整；旧版备份 profile.v1.bak.yaml / profile.v2.bak.yaml
+currency: CNY
+travel_spend_period: annual
+travel_spend_target_cny:
+  min: 500000
+  max: 5000000
+travel_spend_observe_cny:
+  lower: 300000
+  upper: 8000000
+
+# 时间窗：用户于 2026-11-18 确认正式启用 180 天（此前两轮为 90 天，跨轮分数不可直接比较）
+time_window:
+  days: 180
+  weight_tiers:
+    - max_age_days: 90
+      weight: 1.0
+    - max_age_days: 180
+      weight: 0.6
+  note: 台账中 last_changed 早于 2026-11-18 的行按 90 天口径计分，复评时需标注口径差异
+
+# 城市队列：用户于 2026-11-18 确认为"制造业外贸城市优先，北上深次之"
+# 依据：多城市基线轮 8 条主推社保人数均在 98-457 人，无一家超 500 人；SME 出海密度制造业外贸城市显著高于一线
+cities:
+  priority: [苏州, 广州, 成都, 杭州, 宁波]
+  queue: [苏州, 广州, 成都, 杭州, 宁波, 北京, 上海, 深圳, 重庆, 西安, 天津, 南京, 武汉, 福州, 厦门, 青岛, 大连, 昆明, 长沙, 合肥]
+  note: 北上深改由"在华外资企业线"承接，民企出海线优先制造业外贸城市
+
+entity_types:
+  - 在华外资企业
+  - 有出海业务的民营企业
+industries: all
+employee_range:
+  min: 30
+  max: 3000
+  is_soft_filter: true
+exclude:
+  - 已合作客户
+  - 有明确证据表明处于独家TMC合约期的企业
+  - 旅行社、TMC及直接竞品
+scoring_weights:
+  fit: 30
+  demand: 30
+  reachability: 20
+  timing: 20
+
+# 时机信号分级：用户于 2026-11-18 确认将"海外岗在招"提升为一级信号
+signals:
+  timing:
+    tier1:                              # 直接触发时机加分（近90天=满分，91-180天=0.6倍）
+      - 海外销售/海外营销/国际业务岗在招
+      - 海外项目经理/驻外/常驻/外派岗在招
+      - 海外技术负责人/方案工程师岗在招
+    tier2:                              # 仅作辅助证据，不单独给时机满分
+      - 政府境外投资/ODI抽查公示
+      - 展会参展/海外展会行程公开
+      - 协会/商会会员资格新增
+      - 招投标中标（海外项目）
+    tier3:                              # 只作背景，不计分
+      - 一般性媒体报道
+      - 官网"全球布局"表述
+  disqualify:                           # 直接判定不可推进的证据（沿用多城市基线轮口径）
+    - 最新年度社保参保人数为 0
+    - 年报公示邮箱为占位符或无效域名
+
+delivery:
+  daily_top_n: 15
+  changed_max: 5
+  default_format: markdown
+  timezone: Asia/Shanghai
+  schedule: "0 8 * * *" # FCM目标客户雷达：每日08:00（Asia/Shanghai）由定时任务触发；旧版备份于 profile.v1.bak.yaml
+  mode: incremental # 增量更新，不覆盖历史台账
+  output_dir: /home/user/Doubao/chats/38454849080385538
+data_access:
+  paid_sources_assumed_available: false
+  feishu_integration_enabled: false
+  notes: 只使用用户已授权且符合来源条款的数据
