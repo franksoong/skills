@@ -1,0 +1,5 @@
+feedback_date,entity_id,company_name,source_id,tag,reason,score_at_feedback,notes
+"2026-11-18","","","user_feedback","数据量太少，需扩大搜索范围：时间跨度（回溯至2025年）与渠道跨度（新增企查查、商会目录、ODI公示、招标、展会、专精特新名单）","","首轮 3 条主推；要求扩大召回"
+"2026-11-18","","","config_confirm","确认启用 180 天时间窗（0-90天权重1.0，91-180天权重0.6）","","写入 profile.yaml time_window.days=180；profile_version 2；备份 profile.v2.bak.yaml"
+"2026-11-18","","","config_confirm","确认城市队列改为 苏州、广州、成都、杭州、宁波 优先，北上深次之（外资线承接）","","写入 profile.yaml cities.priority/queue"
+"2026-11-18","","","config_confirm","确认将「海外岗在招」提升为一级时机信号","","写入 profile.yaml signals.timing.tier1，含海外销售/驻外/外派/海外项目经理/海外技术负责人五类"
